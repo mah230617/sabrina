@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bi & MAh</title>
+    <!-- Google Fonts: Playfair Display for romance, Outfit for modern interface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at center, #2e1438 0%, #15091c 60%, #0a030d 100%);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #fcf6fe;
+            --text-secondary: #d4b4e3;
+            --accent-glow: rgba(255, 105, 180, 0.25);
+            --accent-pink: #ff85be;
+            --accent-purple: #c772ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Background floating romantic dust/lights (micro-animations) */
+        .ambient-light {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 133, 190, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            filter: blur(20px);
+            pointer-events: none;
+            z-index: 1;
+            animation: float-around 15s infinite alternate ease-in-out;
+        }
+
+        .light-1 {
+            top: 20%;
+            left: 15%;
+            animation-duration: 20s;
+        }
+
+        .light-2 {
+            bottom: 15%;
+            right: 15%;
+            animation-duration: 25s;
+            background: radial-gradient(circle, rgba(199, 114, 255, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+
+        /* Glassmorphic Card Container */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 
+                        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: card-appear 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-pink) 70%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 133, 190, 0.1);
+        }
+
+        /* Image Wrapper with Link */
+        .photo-link {
+            display: block;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .photo-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(21, 9, 28, 0.6) 100%);
+            z-index: 2;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .photo-link img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 480px;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: grayscale(15%) contrast(105%);
+        }
+
+        /* Interactive Hover states */
+        .photo-link:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), 
+                        0 0 25px var(--accent-glow);
+        }
+
+        .photo-link:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        /* Pulsing Call to Action Hint */
+        .hint {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            animation: pulse-glow 2.5s infinite ease-in-out;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .hint:hover {
+            color: var(--accent-pink);
+        }
+
+        .hint span {
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes card-appear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+                color: var(--accent-pink);
+                text-shadow: 0 0 8px rgba(255, 133, 190, 0.3);
+            }
+        }
+
+        @keyframes float-around {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(30px, 40px) scale(1.2);
+            }
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 2.4rem;
+                margin-bottom: 20px;
+            }
+            .photo-link img {
+                max-height: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light light-1"></div>
+    <div class="ambient-light light-2"></div>
+
+    <div class="card" id="main-card">
+        <h1 id="main-title">Bi & MAh</h1>
+        
+        <a href="historia.html" class="photo-link" id="photo-trigger" aria-label="Abrir história de Bi e Mah">
+            <img src="1.jpg" alt="Foto de Bi e MAh 1" id="main-photo">
+        </a>
+        
+        <a href="historia.html" class="hint" id="hint-trigger">
+            <span>✨</span> Clique na foto para descobrir <span>✨</span>
+        </a>
+    </div>
+
+</body>
+</html>
